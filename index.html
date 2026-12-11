@@ -48,10 +48,10 @@
 
 /* ============ BASE ============ */
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem;overflow-x:clip}
 body{
   background:var(--paper);color:var(--ink);font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
   transition:background .5s var(--ease),color .5s var(--ease);
 }
 body::after{
@@ -139,10 +139,10 @@ body.menu-open header .icon,body.menu-open header .btn.ghost{--bd:var(--line);--
 body.menu-open #burger span{background:var(--ink)}
 .sheet{
   position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;justify-content:center;gap:.2rem;
-  padding:6rem var(--pad) 3rem;background:var(--paper);
-  clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);pointer-events:none;
+  padding:6rem var(--pad) 3rem;background:var(--paper);visibility:hidden;
+  clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease),visibility 0s linear .6s;pointer-events:none;
 }
-body.menu-open .sheet{clip-path:inset(0 0 0 0);pointer-events:auto}
+body.menu-open .sheet{visibility:visible;clip-path:inset(0 0 0 0);pointer-events:auto;transition-delay:0s}
 .sheet a{font:400 clamp(2rem,9vw,3.2rem)/1.25 var(--serif);display:flex;align-items:baseline;gap:.8rem;border-bottom:1px solid var(--line);padding:.5rem 0}
 .sheet a small{font:.7rem var(--mono);color:var(--accent)}
 .sheet .sheet-foot{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
@@ -458,10 +458,11 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .mail:hover{border-color:var(--accent);background:rgba(217,83,43,.08)}
 .social-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hero-line);border:1px solid var(--hero-line);align-self:start}
 @media(min-width:700px){.social-grid{grid-template-columns:1fr}}
-.social-grid a{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 1.1rem;
+.social-grid a,.social-grid .cv-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:1rem 1.1rem;
   background:var(--hero-bg);font:.8rem var(--mono);color:var(--hero-fg);transition:background .35s,color .35s}
-.social-grid a:hover{background:rgba(244,239,230,.05);color:var(--accent)}
-.social-grid a span{color:var(--hero-dim);font-size:.7rem}
+.social-grid a:hover,.social-grid .cv-row:hover{background:rgba(244,239,230,.05);color:var(--accent)}
+.social-grid a span,.social-grid .cv-row span{color:var(--hero-dim);font-size:.7rem}
+.social-grid .cv-row{width:100%;border:0;border-radius:0;text-align:left;cursor:pointer}
 @media(min-width:900px){.contact-in{grid-template-columns:1.4fr .6fr;align-items:end;gap:4rem}}
 .foot{position:relative;margin-top:4rem;padding-top:1.4rem;border-top:1px solid var(--hero-line);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;
@@ -527,8 +528,8 @@ html:not(.js) .reveal{opacity:1;transform:none}
 <div class="sheet" id="sheet">
   <div class="wrap" style="display:flex;flex-direction:column;gap:.2rem" id="sheetLinks"></div>
   <div class="wrap sheet-foot">
-    <button class="btn sm" data-cv>Download CV</button>
-    <a class="btn sm" href="#contact">Hire me</a>
+    <button class="btn sm" data-cv data-close>Download CV</button>
+    <a class="btn sm" href="#contact" data-close>Hire me</a>
   </div>
 </div>
 
@@ -708,7 +709,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
       <div class="social-grid">
         <a href="https://www.linkedin.com/in/zain-ul-abidin-rubani" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
         <a href="https://github.com/zainulabidinrubani" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-        <button class="mail" data-cv style="border:0;border-radius:0;justify-content:space-between;background:var(--hero-bg);width:100%;text-align:left">Download CV <span style="color:var(--hero-dim)">↓</span></button>
+        <button class="mail cv-row" data-cv>Download CV <span>↓</span></button>
       </div>
     </div>
     <div class="foot">
@@ -769,7 +770,7 @@ const skillGroups = [
   ["Workflow",["Jira","Agile","Technical writing"]]
 ];
 const experience = [
-  { when:"2026 — Nov 2026", t:"Gen AI / ML Engineer (Intern)", at:"ECS · Completed",
+  { when:"Sep 2026 — Nov 2026", t:"Gen AI / ML Engineer (Intern)", at:"ECS · Completed",
     d:"Built RAG systems and AI agents for internal workflows. Owned the prompt design, the retrieval step and the evaluation of each flow.", tags:["LangChain","RAG","FastAPI","Groq"] },
   { when:"2025 — 2026", t:"Independent AI projects", at:"Self-directed",
     d:"Shipped five end-to-end projects: a leave agent, a movie recommender, a restaurant RAG chatbot, a helmet detector and a palm tree counter. Most are public on GitHub.", tags:["Python","TensorFlow","OpenCV"] }
@@ -867,8 +868,8 @@ $("#projects-list").innerHTML = projects.map((p, i) => `<a class="proj reveal" h
 
 /* ================= CERTIFICATES ================= */
 const cats = ["All", ...new Set(certs.map(c => c.cat))];
-$("#certFilters").innerHTML = cats.map((c, i) => `<button class="filter${i === 0 ? " active" : ""}" data-cat="${c}">${c}</button>`).join("")
-  + `<span class="cert-count" id="certCount">${certs.length} total</span>`;
+$("#certFilters").innerHTML = cats.map((c, i) => `<button class="filter${i === 0 ? " active" : ""}" data-cat="${c}" aria-pressed="${i === 0}">${c}</button>`).join("")
+  + `<span class="cert-count" id="certCount" aria-live="polite">${certs.length} certificates</span>`;
 
 function renderCerts(cat = "All") {
   const list = cat === "All" ? certs : certs.filter(c => c.cat === cat);
@@ -887,7 +888,7 @@ function renderCerts(cat = "All") {
     ${c.verify ? `<a class="verify" href="${c.verify}" target="_blank" rel="noreferrer">Verify online<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : `<span class="verify ghost" aria-hidden="true">Verify online</span>`}
     ${c.file ? `<a class="verify" href="${c.file}" target="_blank" rel="noreferrer">View original<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>` : ""}
   </article>`).join("");
-  $("#certCount").textContent = `${list.length} ${list.length === 1 ? "certificate" : "total"}`;
+  $("#certCount").textContent = `${list.length} ${list.length === 1 ? "certificate" : "certificates"}`;
   $$(".cert").forEach(el => {
     el.addEventListener("pointermove", e => {
       const r = el.getBoundingClientRect();
@@ -909,7 +910,11 @@ function renderCerts(cat = "All") {
 renderCerts();
 $("#certFilters").addEventListener("click", e => {
   const b = e.target.closest(".filter"); if (!b) return;
-  $$(".filter").forEach(x => x.classList.toggle("active", x === b));
+  $$(".filter").forEach(x => {
+    const on = x === b;
+    x.classList.toggle("active", on);
+    x.setAttribute("aria-pressed", on);
+  });
   renderCerts(b.dataset.cat);
 });
 
@@ -978,7 +983,7 @@ function onScroll() {
   if (bandWrap) {
     const r = bandWrap.getBoundingClientRect();
     const p = (innerHeight - r.top) / (innerHeight + r.height);
-    bandTarget = (p - .5) * -220;
+    bandTarget = Math.max(-400, Math.min(0, (p - .5) * -220));
   }
   /* rows lean with scroll speed */
   skewTarget = Math.max(-3.5, Math.min(3.5, dy * .14));
@@ -995,15 +1000,20 @@ const spy = new IntersectionObserver((es) => {
 nav.forEach(([,h]) => { const s = document.getElementById(h); if (s) spy.observe(s); });
 
 /* mobile menu */
-$("#burger").addEventListener("click", () => {
-  const open = document.body.classList.toggle("menu-open");
-  $("#burger").setAttribute("aria-expanded", open);
-  $("#burger").setAttribute("aria-label", open ? "Close menu" : "Open menu");
+const burger = $("#burger");
+const behind = [$("main"), $(".contact"), $(".ticker")];
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  behind.forEach(el => { if (el) el.inert = open; });
+}
+burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+$$("[data-close]").forEach(a => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false);
 });
-$$("[data-close]").forEach(a => a.addEventListener("click", () => {
-  document.body.classList.remove("menu-open");
-  $("#burger").setAttribute("aria-expanded", "false");
-}));
+matchMedia("(min-width:900px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
 /* ================= TYPER ================= */
 (function () {
@@ -1034,9 +1044,13 @@ addEventListener("click", e => {
   document.body.appendChild(a); a.click(); a.remove();
 });
 $("#copyBtn").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(EMAIL); } catch (e) {}
-  const t = $("#toast"); t.classList.add("on");
-  clearTimeout(window.__toast); window.__toast = setTimeout(() => t.classList.remove("on"), 1800);
+  let ok = false;
+  try { await navigator.clipboard.writeText(EMAIL); ok = true; } catch (e) {}
+  const t = $("#toast");
+  t.textContent = ok ? "Copied" : "Copy failed — select the email link";
+  t.classList.add("on");
+  clearTimeout(window.__toast);
+  window.__toast = setTimeout(() => t.classList.remove("on"), ok ? 1800 : 3200);
 });
 $("#year").textContent = new Date().getFullYear();
 
