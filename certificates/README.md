@@ -1,54 +1,38 @@
 # Certificates
 
-Put the certificate PDFs (or PNG/JPG scans) in this folder.
+The site reads this folder. Each card in `index.html` has two fields:
 
-## How to show a real file on the site
-
-Open `index.html`, find the `certs` list in the script, and add the `file` value:
-
-```js
-{ title:"RAG Engineering: Build AI That Knows Your Data",
-  issuer:"BeyondTahir Academy", short:"BTA", cat:"RAG",
-  date:"Oct 28, 2026", id:"BTA-2026-62F835",
-  verify:"https://academy.beyondtahir.com/verify/BTA-2026-62F835",
-  file:"certificates/rag-engineering-beyondtahir.pdf" }
-```
-
-A **View PDF** link then appears on that card. The `verify` field works the same
-way for an online verification page.
-
-### Show a scan or image on the card
-
-Add `img:"certificates/<name>.png"` to the entry. A PNG or JPG scan of the
-certificate then fills the preview box at the top of the card. Without `img`,
-the card draws a paper-style preview from the card data (issuer, date, ID).
+- `img` — the preview picture shown on the card (`certificates/preview/*.jpg`)
+- `file` — the original PDF or PNG, opened by the "View original" link
 
 ## Order on the site
 
 AI first, then RAG, then the tools around the work.
 
-| # | Certificate | Issuer | Date | ID | Check |
-|---|---|---|---|---|---|
-| 1 | AI Engineering | PNY Trainings | 2026 | — | — |
-| 2 | Introduction to Generative AI | BeyondTahir Academy | Oct 28, 2026 | BTA-2026-751FE4 | https://academy.beyondtahir.com/verify/BTA-2026-751FE4 |
-| 3 | Certification in Prompt Engineering (BTA-CPE) | BeyondTahir Academy · IBM | Nov 2, 2026 | BTA-CPE | — |
-| 4 | Artificial Intelligence Using Python | DigiSkills Training Program | Nov 18, 2026 | 2GXCXSYMK | https://digiskills.pk/verify |
-| 5 | RAG Engineering: Build AI That Knows Your Data | BeyondTahir Academy | Oct 28, 2026 | BTA-2026-62F835 | https://academy.beyondtahir.com/verify/BTA-2026-62F835 |
-| 6 | Introduction to JIRA | Virtual University · Simplilearn | Nov 16, 2026 | 11041417 | — |
-| 7 | Agile Project Management Using JIRA | Virtual University · Simplilearn | Nov 17, 2026 | 11046763 | — |
-| 8 | C++ Essentials 1 | Cisco Networking Academy | May 20, 2025 | bc240415072 | — |
+| # | Certificate | Issuer | Date | ID | Original file | Card preview |
+|---|---|---|---|---|---|---|
+| 1 | AI Engineering | PNY Trainings | 2026 | — | **missing** | drawn placeholder |
+| 2 | Generative AI Mastermind | Outskill | — | — | `Zain_Ul_Abidin_Certificate.pdf` | `preview/genai-mastermind-outskill.jpg` |
+| 3 | Introduction to Generative AI | BeyondTahir Academy | Oct 28, 2026 | BTA-2026-751FE4 | `certificate-BTA-2026-751FE4.png` | `preview/genai-bta-751fe4.jpg` |
+| 4 | Certification in Prompt Engineering (BTA-CPE) | BeyondTahir Academy · IBM | Nov 2, 2026 | BTA-CPE | `certificate-BTA-2026-EB69EC.png` | `preview/prompt-bta-cpe.jpg` |
+| 5 | Artificial Intelligence Using Python | DigiSkills | Nov 18, 2026 | 2GXCXSYMK | `DSTP_Certificate_ 2GXCXSYMK.pdf` | `preview/ai-python-dstp.jpg` |
+| 6 | RAG Engineering: Build AI That Knows Your Data | BeyondTahir Academy | Oct 28, 2026 | BTA-2026-62F835 | `certificate-BTA-2026-62F835.png` | `preview/rag-bta-62f835.jpg` |
+| 7 | Introduction to JIRA | Virtual University · Simplilearn | Nov 16, 2026 | 11041417 | `11041417_11389491_1794846389570.pdf` | `preview/jira-intro.jpg` |
+| 8 | Agile Project Management Using JIRA | Virtual University · Simplilearn | Nov 17, 2026 | 11046763 | `11046763_11389491_1794948423082.pdf` | `preview/jira-agile.jpg` |
+| 9 | C++ Essentials 1 | Cisco Networking Academy | May 20, 2025 | bc240415072 | `certificate_bc240415072.pdf` | `preview/cpp-cisco.jpg` |
 
-## File names to use
+## Still missing
 
-Save the PDFs with these names, then add the `file` value to each card:
+- **PNY Trainings — AI Engineering.** The card is on the site, but there is no file yet, so it shows a drawn placeholder. Add the PDF here and set `file` and `img` on that card.
+- **Outskill — Generative AI Mastermind.** No date and no ID are printed on the certificate. The card hides both rows.
 
-| Certificate | File name |
-|---|---|
-| Introduction to JIRA | `certificates/introduction-to-jira.pdf` |
-| Agile Project Management Using JIRA | `certificates/agile-jira.pdf` |
-| C++ Essentials 1 | `certificates/cpp-essentials-1-cisco.pdf` |
-| Artificial Intelligence Using Python | `certificates/ai-using-python-digiskills.pdf` |
-| Introduction to Generative AI | `certificates/intro-generative-ai.pdf` |
-| RAG Engineering | `certificates/rag-engineering.pdf` |
-| Prompt Engineering (BTA-CPE) | `certificates/prompt-engineering.pdf` |
-| AI Engineering (PNY Trainings) | `certificates/ai-engineering-pny.pdf` |
+## Add a new certificate
+
+1. Put the PDF or PNG in this folder.
+2. Make the preview: `/tmp/pdfenv/bin/python cv/make_cert_previews.py` (add the file to `SOURCES` in that script first).
+3. Add one object to the `certs` array in `index.html` with `title`, `issuer`, `short`, `cat`, `date`, `id`, `verify`, `file` and `img`.
+
+## Verify links
+
+- BeyondTahir Academy: `https://academy.beyondtahir.com/verify/<ID>`
+- DigiSkills: `https://digiskills.pk/verify`
