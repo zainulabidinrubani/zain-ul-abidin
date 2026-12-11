@@ -256,7 +256,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .about-copy p:first-child em{font-weight:400}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 .stat{background:var(--paper);padding:1.3rem 1.1rem}
-.stat b{display:block;font:400 clamp(2rem,4.5vw,2.8rem)/1 var(--serif);color:var(--ink);letter-spacing:-.03em}
+.stat b{display:block;font:400 clamp(2rem,4.5vw,2.8rem)/1 var(--serif);color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat b sup{font-size:.5em;color:var(--accent);vertical-align:super}
 .stat span{display:block;margin-top:.5rem;font:.68rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
 .focus{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem}
@@ -273,7 +273,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .tags span{font:.68rem/1 var(--mono);padding:.36rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);white-space:nowrap}
 
 /* ============ PROJECTS (editorial index) ============ */
-.proj-list{border-top:1px solid var(--line)}
+.proj-list{border-top:1px solid var(--line);transform:skewY(var(--sk,0deg));will-change:transform}
 .proj{
   position:relative;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:1rem;
   padding:1.5rem .2rem;border-bottom:1px solid var(--line);color:inherit;
@@ -340,6 +340,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
 /* ============ EXPERIENCE ============ */
 .timeline{position:relative;display:grid;gap:2.4rem;padding-left:1.6rem}
 .timeline::before{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;background:var(--line)}
+.timeline::after{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;
+  background:linear-gradient(var(--accent),color-mix(in oklab,var(--accent) 30%,transparent));
+  transform:scaleY(var(--fill,0));transform-origin:top;transition:transform .2s linear}
 .entry{position:relative}
 .entry::before{content:"";position:absolute;left:-1.6rem;top:.55rem;width:9px;height:9px;border-radius:50%;
   background:var(--paper);border:1px solid var(--ink-soft);transition:background .3s,border-color .3s}
@@ -349,6 +352,39 @@ html:not(.js) .reveal{opacity:1;transform:none}
 .entry .at{font:.78rem/1 var(--mono);color:var(--ink-soft)}
 .entry p{margin-top:.7rem;font-size:.93rem;line-height:1.7;color:var(--ink-soft);max-width:56ch}
 .entry .tags{margin-top:.9rem}
+
+/* ============ EDUCATION ============ */
+.edu-block{margin-top:3.2rem;padding-top:1.6rem;border-top:1px solid var(--line)}
+.edu-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.edu-head .rule{flex:1;height:1px;background:var(--line)}
+.edu-head .tag{font:.64rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.edu-grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+@media(min-width:820px){.edu-grid{grid-template-columns:1.4fr .6fr}}
+.edu{background:var(--paper);padding:1.5rem 1.3rem;position:relative;overflow:hidden;transition:background .45s}
+.edu::after{content:"";position:absolute;left:0;top:0;width:0;height:2px;background:var(--accent);transition:width .8s var(--ease)}
+.edu:hover{background:var(--card)}
+.edu:hover::after{width:100%}
+.edu .top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.edu .ord{font:.66rem/1 var(--mono);letter-spacing:.12em;color:var(--accent)}
+.edu .status{flex:none;font:.6rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:.38rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);white-space:nowrap;background:var(--paper)}
+.edu .status.now{color:var(--accent);border-color:color-mix(in oklab,var(--accent) 40%,transparent)}
+.edu h3{margin:.9rem 0 .35rem;font:400 clamp(1.4rem,3.2vw,2rem)/1.08 var(--serif);letter-spacing:-.02em}
+.edu .sch{font:.78rem/1.4 var(--mono);color:var(--ink-soft)}
+.edu p{margin-top:.85rem;font-size:.9rem;line-height:1.65;color:var(--ink-soft);max-width:46ch}
+.edu .when{margin-top:1.1rem;display:flex;align-items:center;gap:.6rem;font:.7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.edu .when i{width:1.5rem;height:1px;background:var(--accent);flex:none}
+
+/* ============ KINETIC BAND ============ */
+.band{position:relative;border-block:1px solid var(--line);background:var(--paper-2);overflow:hidden;padding:clamp(1.3rem,3.2vw,2.2rem) 0}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:10vw;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,var(--paper-2),transparent)}
+.band::after{right:0;background:linear-gradient(270deg,var(--paper-2),transparent)}
+.band-track{display:flex;align-items:center;width:max-content;will-change:transform;transform:translate3d(0,0,0)}
+.band-track span{display:inline-flex;align-items:center;white-space:nowrap;padding-right:.45em;
+  font:400 clamp(2.6rem,8vw,6rem)/1 var(--serif);letter-spacing:-.045em;color:var(--ink)}
+.band-track span em{font-style:italic;color:var(--accent)}
+.band-track span.out{color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--ink) 34%,transparent)}
+.band-track span::after{content:"✦";font-size:.18em;color:var(--accent);margin-left:.6em;-webkit-text-stroke:0}
 
 /* ============ CERTIFICATES ============ */
 .cert-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.8rem}
@@ -364,9 +400,10 @@ html:not(.js) .reveal{opacity:1;transform:none}
   position:relative;display:flex;flex-direction:column;gap:1rem;padding:1.4rem;
   border:1px solid var(--line);background:var(--card);border-radius:.55rem;overflow:hidden;
   transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;
-  animation:pop .5s var(--ease) both;
+  animation:pop .5s var(--ease) backwards;
 }
 .cert:hover{transform:translateY(-4px);border-color:color-mix(in oklab,var(--accent) 60%,var(--line));box-shadow:0 24px 50px -32px rgba(0,0,0,.45)}
+.cert.tilting{transition:box-shadow .5s,border-color .4s,transform .12s linear}
 .cert::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;
   background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--accent-soft),transparent 60%)}
 .cert:hover::before{opacity:1}
@@ -456,6 +493,9 @@ html:not(.js) .reveal{opacity:1;transform:none}
   h1.hero-name .ln > span{transform:none}
   .reveal{opacity:1;transform:none}
   .word > span{transform:none}
+  .proj-list{transform:none}
+  .band-track{transform:none}
+  .timeline::after{transform:scaleY(1)}
 }
 </style>
 </head>
@@ -596,6 +636,8 @@ html:not(.js) .reveal{opacity:1;transform:none}
     </div>
   </section>
 
+  <div class="band" aria-hidden="true"><div class="band-track" id="band"></div></div>
+
   <!-- TOOLKIT -->
   <section class="blk" id="toolkit">
     <div class="wrap">
@@ -620,6 +662,15 @@ html:not(.js) .reveal{opacity:1;transform:none}
         <p class="sec-sub reveal">Short path so far, and every step shipped something.</p>
       </div>
       <div class="timeline" id="timeline"></div>
+
+      <div class="edu-block reveal" id="education">
+        <div class="edu-head">
+          <span class="eyebrow">Education</span>
+          <span class="rule"></span>
+          <span class="tag">Same as CV &amp; LinkedIn</span>
+        </div>
+        <div class="edu-grid" id="edu"></div>
+      </div>
     </div>
   </section>
 
@@ -747,7 +798,37 @@ $("#nav").innerHTML = nav.slice(0,5).map(([l,h]) => `<a href="#${h}">${l}</a>`).
 $("#sheetLinks").innerHTML = nav.map(([l,h],i) => `<a href="#${h}" data-close><small>0${i+1}</small>${l}</a>`).join("");
 $("#ticker").innerHTML = [...skillGroups.flatMap(g => g[1]), "RAG","Agents","Python"].concat(["RAG","Agents","Python"]).map(s => `<span>${esc(s)}</span>`).join("");
 
-$("#stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+$("#band").innerHTML = Array.from({ length: 3 }, () =>
+  `<span>Build</span><span><em>Measure</em></span><span class="out">Ship</span>`).join("");
+const bandTrack = $("#band"), bandWrap = $(".band");
+const tlEl = $("#timeline"), projList = $("#projects-list");
+let bandTarget = 0, bandPos = 0, skewTarget = 0, skewPos = 0;
+
+$("#stats").innerHTML = stats.map(([n, l]) => `<div class="stat"><b data-n="${n}">${n}</b><span>${l}</span></div>`).join("");
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el) {
+  const raw = el.dataset.n || "";
+  const m = raw.match(/^(\D*)(\d+)(\D*)$/);
+  if (!m) return;
+  const pre = m[1], num = m[2], suf = m[3], target = +num;
+  const pad = num.length > 1 && num[0] === "0";
+  const t0 = performance.now(), dur = 1200;
+  (function step(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    const v = Math.round(target * e);
+    el.textContent = pre + (pad ? String(v).padStart(num.length, "0") : v) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+const statIO = new IntersectionObserver((es) => {
+  es.forEach(en => {
+    if (!en.isIntersecting) return;
+    statIO.disconnect();
+    if (!still) $$("#stats b").forEach(countUp);
+  });
+}, { threshold: .45 });
+statIO.observe($("#stats"));
 $("#focus").innerHTML = focus.map(([t, d, tags]) => `<div class="focus-item reveal"><span class="n">✦</span><h3>${t}</h3><p>${d}</p><div class="tags">${tags.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("");
 
 $("#skills").innerHTML = skillGroups.map(([g, items]) => `<div class="skill-row reveal"><h3><b>/</b> ${g}</h3><div class="chips">${items.map(i => `<span>${i}</span>`).join("")}</div></div>`).join("");
@@ -755,6 +836,22 @@ $("#skills").innerHTML = skillGroups.map(([g, items]) => `<div class="skill-row 
 $("#timeline").innerHTML = experience.map(e => `<article class="entry reveal">
   <p class="when">${e.when}</p><h3>${e.t}</h3><p class="at">${e.at}</p>
   <p>${e.d}</p><div class="tags">${e.tags.map(t => `<span>${t}</span>`).join("")}</div>
+</article>`).join("");
+
+const education = [
+  { deg:"BS Computer Software Engineering", sch:"Virtual University of Pakistan", when:"2024 — Present",
+    status:"In progress", live:true,
+    note:"Software engineering degree. I study while building the AI projects and internship on this page." },
+  { deg:"ICS — Computer Science", sch:"KIPS Education System", when:"2022",
+    status:"Completed", live:false,
+    note:"Intermediate in computer science, before the software engineering degree." }
+];
+$("#edu").innerHTML = education.map((e, i) => `<article class="edu reveal" style="--d:${i * 90}ms">
+  <div class="top"><span class="ord">EDU·0${i + 1}</span><span class="status${e.live ? " now" : ""}">${e.status}</span></div>
+  <h3>${e.deg}</h3>
+  <p class="sch">${e.sch}</p>
+  <p>${e.note}</p>
+  <div class="when"><i></i>${e.when}</div>
 </article>`).join("");
 
 $("#projects-list").innerHTML = projects.map((p, i) => `<a class="proj reveal" href="${p.demo || p.src}" target="_blank" rel="noreferrer" data-i="${i}" style="--d:${i*70}ms">
@@ -796,6 +893,16 @@ function renderCerts(cat = "All") {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", e.clientX - r.left + "px");
       el.style.setProperty("--my", e.clientY - r.top + "px");
+      if (fineTilt) {
+        const rx = ((e.clientY - r.top) / r.height - .5) * -4;
+        const ry = ((e.clientX - r.left) / r.width - .5) * 4;
+        el.classList.add("tilting");
+        el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      }
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("tilting");
+      el.style.transform = "";
     });
   });
 }
@@ -854,12 +961,27 @@ $("#themeBtn").addEventListener("click", () => setTheme(root.getAttribute("data-
 const header = $("#header"), progress = $("#progress");
 let lastY = 0;
 function onScroll() {
-  const y = scrollY;
+  const y = scrollY, dy = y - lastY;
   header.classList.toggle("stuck", y > 20);
   header.classList.toggle("hide", y > 400 && y > lastY && !document.body.classList.contains("menu-open"));
   lastY = y;
   const max = document.documentElement.scrollHeight - innerHeight;
   progress.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
+
+  /* playhead down the timeline */
+  if (tlEl) {
+    const r = tlEl.getBoundingClientRect();
+    const p = (innerHeight * .74 - r.top) / Math.max(1, r.height);
+    tlEl.style.setProperty("--fill", Math.max(0, Math.min(1, p)).toFixed(3));
+  }
+  /* kinetic band drifts with the page */
+  if (bandWrap) {
+    const r = bandWrap.getBoundingClientRect();
+    const p = (innerHeight - r.top) / (innerHeight + r.height);
+    bandTarget = (p - .5) * -220;
+  }
+  /* rows lean with scroll speed */
+  skewTarget = Math.max(-3.5, Math.min(3.5, dy * .14));
 }
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
@@ -921,6 +1043,7 @@ $("#year").textContent = new Date().getFullYear();
 /* ================= PROJECT PREVIEW + CURSOR ================= */
 const pv = $("#preview");
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const fineTilt = fine && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (fine) {
   $$(".proj").forEach(row => {
     row.addEventListener("pointerenter", () => {
@@ -958,6 +1081,18 @@ if (fine && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     });
     b.addEventListener("pointerleave", () => { b.style.transform = ""; });
   });
+}
+
+/* ================= SCROLL MOTION LOOP ================= */
+if (!still) {
+  (function motionLoop() {
+    bandPos += (bandTarget - bandPos) * .075;
+    bandTrack.style.transform = `translate3d(${bandPos.toFixed(2)}px,0,0)`;
+    skewTarget *= .9;
+    skewPos += (skewTarget - skewPos) * .1;
+    projList.style.setProperty("--sk", skewPos.toFixed(2) + "deg");
+    requestAnimationFrame(motionLoop);
+  })();
 }
 
 /* ================= NEURAL CANVAS ================= */
