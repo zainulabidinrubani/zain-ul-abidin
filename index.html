@@ -339,13 +339,13 @@ html:not(.js) .reveal{opacity:1;transform:none}
 
 /* ============ EXPERIENCE ============ */
 .timeline{position:relative;display:grid;gap:2.4rem;padding-left:1.6rem}
-.timeline::before{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;background:var(--line)}
-.timeline::after{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;
+.timeline::before{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;background:var(--line);z-index:0}
+.timeline::after{content:"";position:absolute;left:4px;top:.6rem;bottom:.6rem;width:1px;z-index:0;
   background:linear-gradient(var(--accent),color-mix(in oklab,var(--accent) 30%,transparent));
   transform:scaleY(var(--fill,0));transform-origin:top;transition:transform .2s linear}
-.entry{position:relative}
-.entry::before{content:"";position:absolute;left:-1.6rem;top:.55rem;width:9px;height:9px;border-radius:50%;
-  background:var(--paper);border:1px solid var(--ink-soft);transition:background .3s,border-color .3s}
+.entry{position:relative;z-index:1}
+.entry::before{content:"";position:absolute;left:calc(-1.6rem - 1px);top:calc(.55rem - 1px);width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:1px solid var(--ink-soft);box-shadow:0 0 0 3px var(--paper);transition:background .3s,border-color .3s}
 .entry:hover::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .entry .when{font:.7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .entry h3{margin:.5rem 0 .2rem;font:400 clamp(1.3rem,2.6vw,1.7rem)/1.15 var(--serif);letter-spacing:-.015em}
@@ -576,7 +576,7 @@ html:not(.js) .reveal{opacity:1;transform:none}
     </div>
 
     <div class="hero-facts">
-      <div>Based in<b>Pakistan · Remote</b></div>
+      <div>Based in<b>Pakistan · On-site · Remote</b></div>
       <div>Focus<b>RAG · Agents · Vision</b></div>
       <div>Main stack<b>Python · LangChain</b></div>
       <div>Status<b>Open to work</b></div>

@@ -96,7 +96,7 @@ story.append(Paragraph("Zain Ul Abidin", S["name"]))
 story.append(Paragraph("Gen AI &amp; ML Engineer — LLM agents, RAG systems and computer vision",
                        S["role"]))
 story.append(Paragraph(
-    "fiverrzain03@gmail.com &nbsp;·&nbsp; 0317-4367831 &nbsp;·&nbsp; Kasur, Punjab, Pakistan (remote friendly)<br/>"
+    "fiverrzain03@gmail.com &nbsp;·&nbsp; 0317-4367831 &nbsp;·&nbsp; Kasur, Punjab, Pakistan · On-site · Remote<br/>"
     + link("https://linkedin.com/in/zain-ul-abidin-rubani", "linkedin.com/in/zain-ul-abidin-rubani")
     + " &nbsp;·&nbsp; " + link("https://github.com/zainulabidinrubani", "github.com/zainulabidinrubani")
     + " &nbsp;·&nbsp; " + link("https://zainulabidinrubani.github.io/zain-ul-abidin/",
